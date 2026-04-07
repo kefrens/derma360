@@ -1,0 +1,128 @@
+{
+  "clinics": [
+    {
+      "id": "demo-clinic",
+      "name": "Derma360 Demo Clinic",
+      "createdAt": "2026-04-07T00:00:00.000Z",
+      "updatedAt": "2026-04-07T09:21:37.431Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "demo-clinician",
+      "clinicId": "demo-clinic",
+      "email": "clinician@derma360.local",
+      "passwordHash": "dev-only-placeholder",
+      "role": "CLINICIAN",
+      "displayName": "Demo Clinician",
+      "createdAt": "2026-04-07T00:00:00.000Z",
+      "updatedAt": "2026-04-07T09:21:37.439Z"
+    }
+  ],
+  "patients": [
+    {
+      "id": "6508d34f-8e76-426d-b3ee-527cc382b53f",
+      "clinicId": "demo-clinic",
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "sex": "F",
+      "notes": "Initial dermatology intake",
+      "dateOfBirth": null,
+      "createdAt": "2026-04-07T09:21:48.524Z",
+      "updatedAt": "2026-04-07T09:21:48.524Z"
+    }
+  ],
+  "captureSessions": [
+    {
+      "id": "53c5c159-96a9-4822-9031-e8dbfd7e60e4",
+      "patientId": "6508d34f-8e76-426d-b3ee-527cc382b53f",
+      "createdByUserId": "demo-clinician",
+      "notes": "Baseline capture",
+      "status": "REVIEWED",
+      "sourceType": "SMARTPHONE",
+      "reviewSummary": "Baseline torso image appears stable overall. Continue routine monitoring.",
+      "comparisonAnnotations": [
+        {
+          "key": "front / torso",
+          "severity": "watch",
+          "note": "Slight texture variation worth tracking next visit."
+        }
+      ],
+      "createdAt": "2026-04-07T09:22:03.563Z",
+      "updatedAt": "2026-04-07T10:23:24.182Z"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "13564ee6-aa83-43d8-9c46-6b300069b4e8",
+      "captureSessionId": "53c5c159-96a9-4822-9031-e8dbfd7e60e4",
+      "storageKey": "53c5c159-96a9-4822-9031-e8dbfd7e60e4\\1775553962044-79370b87-d5b4-40d0-858e-4f96764212cf.png",
+      "originalFilename": "derma360-one-page-summary-page1-v3.png",
+      "mimeType": "image/png",
+      "sizeBytes": 234710,
+      "angleLabel": "front",
+      "bodyRegion": "torso",
+      "capturedAt": "2026-04-07T09:25:00.000Z",
+      "notes": "Baseline front view",
+      "createdAt": "2026-04-07T09:26:02.050Z",
+      "updatedAt": "2026-04-07T09:26:02.050Z"
+    }
+  ],
+  "auditEvents": [
+    {
+      "id": "452cc343-53db-45a0-bb78-04d7acb24b2c",
+      "clinicId": "demo-clinic",
+      "userId": null,
+      "eventType": "patient.created",
+      "entityType": "Patient",
+      "entityId": "6508d34f-8e76-426d-b3ee-527cc382b53f",
+      "metadataJson": "{\"patientId\":\"6508d34f-8e76-426d-b3ee-527cc382b53f\"}",
+      "createdAt": "2026-04-07T09:21:48.535Z",
+      "updatedAt": "2026-04-07T09:21:48.535Z"
+    },
+    {
+      "id": "b7b844dc-901e-4619-b74f-70dd6b223674",
+      "clinicId": "demo-clinic",
+      "userId": "demo-clinician",
+      "eventType": "captureSession.created",
+      "entityType": "CaptureSession",
+      "entityId": "53c5c159-96a9-4822-9031-e8dbfd7e60e4",
+      "metadataJson": "{\"patientId\":\"6508d34f-8e76-426d-b3ee-527cc382b53f\",\"captureSessionId\":\"53c5c159-96a9-4822-9031-e8dbfd7e60e4\"}",
+      "createdAt": "2026-04-07T09:22:03.573Z",
+      "updatedAt": "2026-04-07T09:22:03.573Z"
+    },
+    {
+      "id": "c992aa0c-8ce7-45e1-a197-88153ba311c7",
+      "clinicId": "demo-clinic",
+      "userId": "demo-clinician",
+      "eventType": "imageAsset.created",
+      "entityType": "ImageAsset",
+      "entityId": "13564ee6-aa83-43d8-9c46-6b300069b4e8",
+      "metadataJson": "{\"patientId\":\"6508d34f-8e76-426d-b3ee-527cc382b53f\",\"captureSessionId\":\"53c5c159-96a9-4822-9031-e8dbfd7e60e4\",\"imageAssetId\":\"13564ee6-aa83-43d8-9c46-6b300069b4e8\"}",
+      "createdAt": "2026-04-07T09:26:02.057Z",
+      "updatedAt": "2026-04-07T09:26:02.057Z"
+    },
+    {
+      "id": "d012bcf0-f387-46c9-8c8f-319d0e21c7c9",
+      "clinicId": "demo-clinic",
+      "userId": "demo-clinician",
+      "eventType": "captureSession.updated",
+      "entityType": "CaptureSession",
+      "entityId": "53c5c159-96a9-4822-9031-e8dbfd7e60e4",
+      "metadataJson": "{\"patientId\":\"6508d34f-8e76-426d-b3ee-527cc382b53f\",\"captureSessionId\":\"53c5c159-96a9-4822-9031-e8dbfd7e60e4\"}",
+      "createdAt": "2026-04-07T10:22:24.680Z",
+      "updatedAt": "2026-04-07T10:22:24.680Z"
+    },
+    {
+      "id": "b1da6d28-5a3f-4029-957c-f4acc09aa904",
+      "clinicId": "demo-clinic",
+      "userId": "demo-clinician",
+      "eventType": "captureSession.updated",
+      "entityType": "CaptureSession",
+      "entityId": "53c5c159-96a9-4822-9031-e8dbfd7e60e4",
+      "metadataJson": "{\"patientId\":\"6508d34f-8e76-426d-b3ee-527cc382b53f\",\"captureSessionId\":\"53c5c159-96a9-4822-9031-e8dbfd7e60e4\"}",
+      "createdAt": "2026-04-07T10:23:24.191Z",
+      "updatedAt": "2026-04-07T10:23:24.191Z"
+    }
+  ]
+}

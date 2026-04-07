@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CLINICIAN
+  ASSISTANT
+}
+
+enum CaptureSessionStatus {
+  DRAFT
+  READY
+  REVIEWED
+}
+
+enum SourceType {
+  SMARTPHONE
+  DSLR
+  HARDWARE_RIG
+}
+
+model Clinic {
+  id          String       @id @default(cuid())
+  name        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  users       User[]
+  patients    Patient[]
+  auditEvents AuditEvent[]
+}
+
+model User {
+  id              String           @id @default(cuid())
+  clinicId        String
+  email           String           @unique
+  passwordHash    String
+  role            UserRole
+  displayName     String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  clinic          Clinic           @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  captureSessions CaptureSession[]
+  auditEvents     AuditEvent[]
+}
+
+model Patient {
+  id              String           @id @default(cuid())
+  clinicId        String
+  externalRef     String?
+  firstName       String
+  lastName        String
+  dateOfBirth     DateTime?
+  sex             String?
+  ethnicity       String?
+  heightCm        Float?
+  weightKg        Float?
+  knownConditions String?
+  notes           String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  clinic          Clinic           @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  captureSessions CaptureSession[]
+}
+
+model CaptureSession {
+  id              String               @id @default(cuid())
+  patientId       String
+  createdByUserId String
+  capturedAt      DateTime
+  notes           String?
+  status          CaptureSessionStatus @default(DRAFT)
+  sourceType      SourceType
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  patient         Patient              @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  createdByUser   User                 @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+}
+
+model AuditEvent {
+  id           String   @id @default(cuid())
+  clinicId     String
+  userId       String?
+  eventType    String
+  entityType   String
+  entityId     String
+  metadataJson String?
+  createdAt    DateTime @default(now())
+  clinic       Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
